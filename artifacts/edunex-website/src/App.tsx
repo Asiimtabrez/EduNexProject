@@ -20,6 +20,8 @@ import {
   TrendingUp,
   X,
 } from 'lucide-react';
+import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { FaEnvelope } from 'react-icons/fa6';
 import edunexLogo from '@assets/Gemini_Generated_Image_fk0wtofk0wtofk0w_1_1790532071327.png';
 import vlogUnlock from '@assets/1790504270219_1790532578510.png';
 import vlogAdmissions from '@assets/1790505280752_1790532589532.png';
@@ -478,6 +480,49 @@ function Home() {
               <a href="#how-it-works" data-testid="link-footer-journey">Our journey</a>
               <a href="#vlog" data-testid="link-footer-vlog">Vlog</a>
               <a href="#enquire" data-testid="link-footer-contact">Contact</a>
+            </div>
+            <div className="footer-social">
+              <span>Stay connected</span>
+              <div className="social-links" aria-label="EduNex social links">
+                <a
+                  className="social-link"
+                  href="https://www.facebook.com/share/14tzcBEGtP1/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Visit EduNex on Facebook"
+                  data-testid="link-facebook"
+                >
+                  <FaFacebookF />
+                </a>
+                <a
+                  className="social-link"
+                  href="https://www.instagram.com/edunex__official?stkn=MTJzN2g5M3VzbGt2bQ=="
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Visit EduNex on Instagram"
+                  data-testid="link-instagram"
+                >
+                  <FaInstagram />
+                </a>
+                <a
+                  className="social-link"
+                  href="https://wa.me/916206976517"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Chat with EduNex on WhatsApp"
+                  data-testid="link-whatsapp"
+                >
+                  <FaWhatsapp />
+                </a>
+                <a
+                  className="social-link"
+                  href="mailto:edunexofficialkne@gmail.com"
+                  aria-label="Email EduNex"
+                  data-testid="link-email"
+                >
+                  <FaEnvelope />
+                </a>
+              </div>
             </div>
           </div>
           <div className="footer-bottom">
