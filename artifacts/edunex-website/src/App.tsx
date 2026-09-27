@@ -93,6 +93,8 @@ function Home() {
   const [activeService, setActiveService] = useState<ServiceKey>('admission');
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     document.title = 'EduNex | Admission, training and placement in Kishanganj';
@@ -121,14 +123,34 @@ function Home() {
     return nextErrors;
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const nextErrors = validateForm(form);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) {
+    setSubmitError('');
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setIsSubmitting(true);
+    try {
+      const data = Object.fromEntries(new FormData(form).entries());
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await response.json().catch(() => null) as { error?: string } | null;
+
+      if (!response.ok) {
+        throw new Error(result?.error || 'We could not send your enquiry.');
+      }
+
       setSubmitted(true);
       form.reset();
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'We could not send your enquiry. Please try again.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -460,7 +482,10 @@ function Home() {
                       <textarea id="message" name="message" placeholder="Tell us where you are in your journey..." data-testid="input-message" />
                     </div>
                   </div>
-                  <button className="button-primary form-submit" type="submit" data-testid="button-submit-enquiry">Send my enquiry <Send /></button>
+                   {submitError && <div className="submit-error" role="alert" data-testid="error-submit">{submitError}</div>}
+                   <button className="button-primary form-submit" type="submit" disabled={isSubmitting} aria-busy={isSubmitting} data-testid="button-submit-enquiry">
+                     {isSubmitting ? 'Sending…' : 'Send my enquiry'} <Send />
+                   </button>
                 </form>
               )}
             </div>

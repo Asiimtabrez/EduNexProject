@@ -144,6 +144,7 @@
 .nav-wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand-lockup { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
 .brand-lockup img { width: 67px; height: 58px; object-fit: contain; border-radius: 13px; mix-blend-mode: multiply; filter: saturate(1.06) contrast(1.02); }
+.topbar .brand-lockup { padding: 3px 7px 3px 4px; border-radius: 14px; background: hsl(var(--background) / 0.92); }
 .brand-wordmark { color: hsl(var(--foreground)); font-family: var(--app-font-serif); font-size: 1.15rem; font-weight: 800; letter-spacing: -0.05em; }
 .brand-wordmark span { color: hsl(var(--accent)); }
 .nav-links { display: flex; align-items: center; gap: 30px; }
@@ -321,6 +322,8 @@
 .field input:focus, .field select:focus, .field textarea:focus { border-color: hsl(var(--secondary)); box-shadow: 0 0 0 3px hsl(var(--secondary) / .12); }
 .field-error { color: hsl(var(--destructive)); font-size: .68rem; }
 .form-submit { width: 100%; margin-top: 23px; }
+.form-submit:disabled { cursor: wait; opacity: .7; transform: none; box-shadow: none; }
+.submit-error { margin-top: 17px; padding: 11px 13px; border: 1px solid hsl(var(--destructive) / .22); border-radius: 10px; background: hsl(var(--destructive) / .07); color: hsl(var(--destructive)); font-size: .74rem; line-height: 1.45; }
 .success-state { display: grid; place-items: center; min-height: 340px; text-align: center; }
 .success-icon { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 18px; border-radius: 50%; background: hsl(var(--accent) / .15); color: hsl(var(--accent)); }
 .success-icon svg { width: 27px; }
