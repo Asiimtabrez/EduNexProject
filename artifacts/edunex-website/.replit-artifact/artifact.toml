@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "EduNex"
+description = "A professional education services website for EduNex, helping students with admissions, career-focused training, and placement support."
+version = "1.0.0"
+id = "artifacts/edunex-website"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18517
+
+[services.development]
+run = "pnpm --filter @workspace/edunex-website run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/edunex-website", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/edunex-website/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18517"
+BASE_PATH = "/"
