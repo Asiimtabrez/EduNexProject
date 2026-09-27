@@ -21,6 +21,8 @@ import {
   X,
 } from 'lucide-react';
 import edunexLogo from '@assets/Gemini_Generated_Image_fk0wtofk0wtofk0w_1_1790532071327.png';
+import vlogUnlock from '@assets/1790504270219_1790532578510.png';
+import vlogAdmissions from '@assets/1790505280752_1790532589532.png';
 
 type ServiceKey = 'admission' | 'training' | 'placement';
 
@@ -67,6 +69,23 @@ const readinessItems = [
   { icon: BriefcaseBusiness, title: 'A stronger professional story', body: 'Talk about your skills with confidence when it counts.' },
 ];
 
+const vlogPosts = [
+  {
+    image: vlogAdmissions,
+    eyebrow: 'Admissions open 2026–27',
+    title: 'Step into your future with the right guidance.',
+    body: 'Explore your options with practical admission guidance, faster applications, and support to make the next decision feel clear.',
+    alt: 'EduNex admissions open 2026–27 post with students and a campus',
+  },
+  {
+    image: vlogUnlock,
+    eyebrow: 'Kishanganj campus · Session 2026–27',
+    title: 'Unlock your future with EduNex.',
+    body: 'From admission advisory to industry-ready training and placement support, build one connected plan for your next chapter.',
+    alt: 'EduNex unlock your future post showing admission, skills development, and placement',
+  },
+];
+
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeService, setActiveService] = useState<ServiceKey>('admission');
@@ -74,10 +93,10 @@ function Home() {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    document.title = 'EduNex | From the right course to the right career';
+    document.title = 'EduNex | Admission, training and placement in Kishanganj';
     const description = document.querySelector('meta[name="description"]') ?? document.createElement('meta');
     description.setAttribute('name', 'description');
-    description.setAttribute('content', 'EduNex helps students and early-career professionals move from admissions to job-ready confidence.');
+    description.setAttribute('content', 'EduNex supports students in Kishanganj, Bihar with admission guidance, practical training, and placement support.');
     if (!description.parentNode) document.head.appendChild(description);
   }, []);
 
@@ -117,7 +136,6 @@ function Home() {
         <div className="container-wide nav-wrap">
           <a className="brand-lockup" href="#top" data-testid="link-brand">
             <img src={edunexLogo} alt="EduNex" />
-            <span className="brand-wordmark">Edu<span>Nex</span></span>
           </a>
           <button
             className="mobile-toggle"
@@ -132,7 +150,7 @@ function Home() {
           <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
             <a href="#how-it-works" onClick={() => setMenuOpen(false)} data-testid="link-how-it-works">How it works</a>
             <a href="#services" onClick={() => setMenuOpen(false)} data-testid="link-services">Services</a>
-            <a href="#stories" onClick={() => setMenuOpen(false)} data-testid="link-stories">Stories</a>
+            <a href="#vlog" onClick={() => setMenuOpen(false)} data-testid="link-vlog">Vlog</a>
             <button className="nav-cta" type="button" onClick={scrollToContact} data-testid="button-nav-enquire">
               Start a conversation <ArrowUpRight />
             </button>
@@ -342,6 +360,45 @@ function Home() {
           </div>
         </section>
 
+        <section className="section-space vlog" id="vlog">
+          <div className="container-wide">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">EduNex Vlog</span>
+                <h2 className="display-heading">Ideas, updates, and <span className="accent-word">your next move.</span></h2>
+              </div>
+              <p className="body-copy">Follow the latest admission updates and practical guidance from the EduNex team in Kishanganj.</p>
+            </div>
+            <div className="vlog-grid">
+              {vlogPosts.map((post) => (
+                <article className="vlog-post" key={post.title}>
+                  <div className="vlog-image-wrap">
+                    <img src={post.image} alt={post.alt} />
+                    <span className="vlog-image-badge">Read the update <ArrowUpRight /></span>
+                  </div>
+                  <div className="vlog-post-content">
+                    <span className="vlog-kicker">{post.eyebrow}</span>
+                    <h3>{post.title}</h3>
+                    <p>{post.body}</p>
+                    <button className="vlog-link" type="button" onClick={scrollToContact}>
+                      Talk to an EduNex guide <ArrowRight />
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="vlog-contact-strip">
+              <div>
+                <span className="vlog-contact-kicker">Admissions support in Kishanganj</span>
+                <strong>Have a question about your next step?</strong>
+              </div>
+              <button className="button-primary" type="button" onClick={scrollToContact}>
+                Start a conversation <ArrowUpRight />
+              </button>
+            </div>
+          </div>
+        </section>
+
         <section className="section-space contact" id="enquire">
           <div className="container-wide contact-grid">
             <div>
@@ -349,10 +406,10 @@ function Home() {
               <h2 className="display-heading">Let’s make the <span className="accent-word">next move</span> clear.</h2>
               <p className="body-copy">Tell us a little about where you are. An EduNex guide will get back to you with a thoughtful starting point — no hard sell, no generic brochure.</p>
               <div className="contact-details">
-                <a className="contact-detail" href="mailto:hello@edunex.in" data-testid="link-contact-email"><Mail /> hello@edunex.in</a>
-                <a className="contact-detail" href="tel:+919876543210" data-testid="link-contact-phone"><Phone /> +91 98765 43210</a>
+                <a className="contact-detail" href="mailto:edunexofficialkne@gmail.com" data-testid="link-contact-email"><Mail /> edunexofficialkne@gmail.com</a>
+                <a className="contact-detail" href="tel:+916206976517" data-testid="link-contact-phone"><Phone /> +91 62069 76517</a>
                 <span className="contact-detail"><Clock3 /> Monday to Saturday, 9:30 AM – 6:30 PM</span>
-                <span className="contact-detail"><MapPin /> Helping learners move forward, wherever they are</span>
+                <span className="contact-detail"><MapPin /> Kishanganj, Bihar</span>
               </div>
             </div>
             <div className="contact-form">
@@ -414,17 +471,17 @@ function Home() {
           <div className="footer-top">
             <a className="brand-lockup" href="#top" data-testid="link-footer-brand">
               <img src={edunexLogo} alt="EduNex" />
-              <span className="brand-wordmark">Edu<span>Nex</span></span>
             </a>
             <span className="footer-note">Clearer choices. Stronger starts. Real momentum.</span>
             <div className="footer-links">
               <a href="#services" data-testid="link-footer-services">Services</a>
               <a href="#how-it-works" data-testid="link-footer-journey">Our journey</a>
+              <a href="#vlog" data-testid="link-footer-vlog">Vlog</a>
               <a href="#enquire" data-testid="link-footer-contact">Contact</a>
             </div>
           </div>
           <div className="footer-bottom">
-            <span>© 2024 EduNex. Education and career guidance, with purpose.</span>
+            <span>© 2026 EduNex. Education and career guidance, with purpose.</span>
             <span>Made for the next chapter.</span>
           </div>
         </div>
