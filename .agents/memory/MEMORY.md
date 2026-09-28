@@ -1,0 +1,1 @@
+- [EduNex logo compositing](logo-background.md) — use the transparent logo derivative when placing the supplied mark on varied section backgrounds.

@@ -22,9 +22,9 @@ import {
 } from 'lucide-react';
 import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { FaEnvelope } from 'react-icons/fa6';
-import edunexLogo from '@assets/Gemini_Generated_Image_fk0wtofk0wtofk0w_1_1790532071327.png';
-import vlogUnlock from '@assets/1790504270219_1790532578510.png';
-import vlogAdmissions from '@assets/1790505280752_1790532589532.png';
+const edunexLogo = '/images/edunex-logo-transparent.png';
+const vlogUnlock = '/images/1790504270219_1790532578510.png';
+const vlogAdmissions = '/images/1790505280752_1790532589532.png';
 
 type ServiceKey = 'admission' | 'training' | 'placement';
 
