@@ -26,6 +26,11 @@ export function getSiteUrl(): string {
     return explicit.replace(/\/+$/, '');
   }
 
+  const netlifyUrl = process.env.URL?.trim();
+  if (netlifyUrl) {
+    return netlifyUrl.replace(/\/+$/, '');
+  }
+
   const vercelUrl = process.env.VERCEL_URL?.trim();
   if (vercelUrl) {
     return `https://${vercelUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
