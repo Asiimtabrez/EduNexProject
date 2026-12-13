@@ -1,0 +1,7 @@
+[build]
+  base = "."
+  command = "pnpm --filter @workspace/edunex-website build"
+  publish = "artifacts/edunex-website/.next"
+
+[build.environment]
+  NODE_VERSION = "24"
