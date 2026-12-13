@@ -12,6 +12,8 @@ tags:
     description: Health operations
   - name: contact
     description: Contact enquiry operations
+  - name: courses
+    description: Public course catalogue and admin course operations
 paths:
   /healthz:
     get:
@@ -49,7 +51,110 @@ paths:
           description: Invalid enquiry
         "502":
           description: Email delivery failed
+  /courses:
+    get:
+      operationId: listCourses
+      tags: [courses]
+      summary: List published courses
+      description: Returns the public course catalogue ordered for display.
+      responses:
+        "200":
+          description: Course catalogue
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Course"
+    post:
+      operationId: createCourse
+      tags: [courses]
+      summary: Create a course
+      description: Creates a course for the authenticated EduNex administrator.
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseInput"
+      responses:
+        "201":
+          description: Course created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+        "400":
+          description: Invalid course
+        "401":
+          description: Authentication required
+        "403":
+          description: Administrator access required
+  /courses/{id}:
+    patch:
+      operationId: updateCourse
+      tags: [courses]
+      summary: Update a course
+      description: Updates a course for the authenticated EduNex administrator.
+      security:
+        - clerkSession: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseInput"
+      responses:
+        "200":
+          description: Course updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+        "400":
+          description: Invalid course
+        "401":
+          description: Authentication required
+        "403":
+          description: Administrator access required
+        "404":
+          description: Course not found
+    delete:
+      operationId: deleteCourse
+      tags: [courses]
+      summary: Delete a course
+      description: Deletes a course for the authenticated EduNex administrator.
+      security:
+        - clerkSession: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Course deleted
+        "401":
+          description: Authentication required
+        "403":
+          description: Administrator access required
+        "404":
+          description: Course not found
 components:
+  securitySchemes:
+    clerkSession:
+      type: http
+      scheme: bearer
+      bearerFormat: Clerk session
   schemas:
     HealthStatus:
       type: object
@@ -87,4 +192,76 @@ components:
       properties:
         message:
           type: string
+    Course:
+      type: object
+      required:
+        - id
+        - title
+        - slug
+        - category
+        - duration
+        - level
+        - summary
+        - description
+        - featured
+        - sortOrder
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        category:
+          type: string
+        duration:
+          type: string
+        level:
+          type: string
+        summary:
+          type: string
+        description:
+          type: string
+        featured:
+          type: boolean
+        sortOrder:
+          type: integer
+    CourseInput:
+      type: object
+      required:
+        - title
+        - slug
+        - category
+        - duration
+        - level
+        - summary
+        - description
+      properties:
+        title:
+          type: string
+          minLength: 2
+        slug:
+          type: string
+          minLength: 2
+        category:
+          type: string
+          minLength: 2
+        duration:
+          type: string
+          minLength: 2
+        level:
+          type: string
+          minLength: 2
+        summary:
+          type: string
+          minLength: 10
+        description:
+          type: string
+          minLength: 10
+        featured:
+          type: boolean
+          default: false
+        sortOrder:
+          type: integer
+          default: 0
 

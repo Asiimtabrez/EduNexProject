@@ -39,3 +39,132 @@ export const SubmitContactInquiryResponse = zod.object({
   "message": zod.string()
 })
 
+
+/**
+ * Returns the public course catalogue ordered for display.
+ * @summary List published courses
+ */
+export const ListCoursesResponseItem = zod.object({
+  "id": zod.number().int(),
+  "title": zod.string(),
+  "slug": zod.string(),
+  "category": zod.string(),
+  "duration": zod.string(),
+  "level": zod.string(),
+  "summary": zod.string(),
+  "description": zod.string(),
+  "featured": zod.boolean(),
+  "sortOrder": zod.number().int()
+})
+export const ListCoursesResponse = zod.array(ListCoursesResponseItem)
+
+
+/**
+ * Creates a course for the authenticated EduNex administrator.
+ * @summary Create a course
+ */
+export const createCourseBodyTitleMin = 2;
+
+export const createCourseBodySlugMin = 2;
+
+export const createCourseBodyCategoryMin = 2;
+
+export const createCourseBodyDurationMin = 2;
+
+export const createCourseBodyLevelMin = 2;
+
+export const createCourseBodySummaryMin = 10;
+
+export const createCourseBodyDescriptionMin = 10;
+
+export const createCourseBodyFeaturedDefault = false;
+export const createCourseBodySortOrderDefault = 0;
+
+export const CreateCourseBody = zod.object({
+  "title": zod.string().min(createCourseBodyTitleMin),
+  "slug": zod.string().min(createCourseBodySlugMin),
+  "category": zod.string().min(createCourseBodyCategoryMin),
+  "duration": zod.string().min(createCourseBodyDurationMin),
+  "level": zod.string().min(createCourseBodyLevelMin),
+  "summary": zod.string().min(createCourseBodySummaryMin),
+  "description": zod.string().min(createCourseBodyDescriptionMin),
+  "featured": zod.boolean().default(createCourseBodyFeaturedDefault),
+  "sortOrder": zod.number().int().default(createCourseBodySortOrderDefault)
+})
+
+export const CreateCourseResponse = zod.object({
+  "id": zod.number().int(),
+  "title": zod.string(),
+  "slug": zod.string(),
+  "category": zod.string(),
+  "duration": zod.string(),
+  "level": zod.string(),
+  "summary": zod.string(),
+  "description": zod.string(),
+  "featured": zod.boolean(),
+  "sortOrder": zod.number().int()
+})
+
+
+/**
+ * Updates a course for the authenticated EduNex administrator.
+ * @summary Update a course
+ */
+export const UpdateCourseParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const updateCourseBodyTitleMin = 2;
+
+export const updateCourseBodySlugMin = 2;
+
+export const updateCourseBodyCategoryMin = 2;
+
+export const updateCourseBodyDurationMin = 2;
+
+export const updateCourseBodyLevelMin = 2;
+
+export const updateCourseBodySummaryMin = 10;
+
+export const updateCourseBodyDescriptionMin = 10;
+
+export const updateCourseBodyFeaturedDefault = false;
+export const updateCourseBodySortOrderDefault = 0;
+
+export const UpdateCourseBody = zod.object({
+  "title": zod.string().min(updateCourseBodyTitleMin),
+  "slug": zod.string().min(updateCourseBodySlugMin),
+  "category": zod.string().min(updateCourseBodyCategoryMin),
+  "duration": zod.string().min(updateCourseBodyDurationMin),
+  "level": zod.string().min(updateCourseBodyLevelMin),
+  "summary": zod.string().min(updateCourseBodySummaryMin),
+  "description": zod.string().min(updateCourseBodyDescriptionMin),
+  "featured": zod.boolean().default(updateCourseBodyFeaturedDefault),
+  "sortOrder": zod.number().int().default(updateCourseBodySortOrderDefault)
+})
+
+export const UpdateCourseResponse = zod.object({
+  "id": zod.number().int(),
+  "title": zod.string(),
+  "slug": zod.string(),
+  "category": zod.string(),
+  "duration": zod.string(),
+  "level": zod.string(),
+  "summary": zod.string(),
+  "description": zod.string(),
+  "featured": zod.boolean(),
+  "sortOrder": zod.number().int()
+})
+
+
+/**
+ * Deletes a course for the authenticated EduNex administrator.
+ * @summary Delete a course
+ */
+export const DeleteCourseParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const DeleteCourseResponse = zod.void()
+
+

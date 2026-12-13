@@ -9,4 +9,6 @@
 export * from './contactInquiryInput';
 export * from './contactInquiryInputInterest';
 export * from './contactInquiryResponse';
+export * from './course';
+export * from './courseInput';
 export * from './healthStatus';

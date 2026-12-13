@@ -32,3 +32,36 @@ export interface ContactInquiryInput {
 export interface ContactInquiryResponse {
   message: string;
 }
+
+export interface Course {
+  id: number;
+  title: string;
+  slug: string;
+  category: string;
+  duration: string;
+  level: string;
+  summary: string;
+  description: string;
+  featured: boolean;
+  sortOrder: number;
+}
+
+export interface CourseInput {
+  /** @minLength 2 */
+  title: string;
+  /** @minLength 2 */
+  slug: string;
+  /** @minLength 2 */
+  category: string;
+  /** @minLength 2 */
+  duration: string;
+  /** @minLength 2 */
+  level: string;
+  /** @minLength 10 */
+  summary: string;
+  /** @minLength 10 */
+  description: string;
+  featured?: boolean;
+  sortOrder?: number;
+}
+
