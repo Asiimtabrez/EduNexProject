@@ -1,4 +1,13 @@
+import type { Metadata } from 'next';
 import { SignUp } from '@clerk/nextjs';
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Sign Up',
+  description: 'Create an EduNex account.',
+  path: '/sign-up',
+  noIndex: true,
+});
 
 export default function SignUpPage() {
   const hasClerk = Boolean(

@@ -1,5 +1,4 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -20,6 +19,15 @@ import {
 import { FaWhatsapp } from 'react-icons/fa';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'About EduNex — Admission, Training & Placement Guidance',
+  description:
+    'Learn about EduNex in Kishanganj, Bihar, led by Founder & Managing Director Asim Tabrez, helping students with university admissions, practical skill training, and career placement.',
+  path: '/about',
+  keywords: ['About EduNex', 'Asim Tabrez', 'education consultancy Kishanganj Bihar'],
+});
 
 export default function AboutPage() {
   return (

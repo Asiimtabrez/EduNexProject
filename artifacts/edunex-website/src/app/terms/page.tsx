@@ -1,5 +1,4 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   AlertCircle,
@@ -15,6 +14,14 @@ import {
 } from 'lucide-react';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Terms & Conditions',
+  description:
+    'Review the Terms and Conditions for using EduNex admission guidance, skill training, and placement support services.',
+  path: '/terms',
+});
 
 export default function TermsPage() {
   return (

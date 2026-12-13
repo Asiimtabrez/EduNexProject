@@ -6,6 +6,7 @@ import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import { CourseGrid } from '@/components/course-grid';
 import { courseContent, isCourseMode, type CourseMode } from '@/lib/courses';
+import { buildCourseListJsonLd, buildPageMetadata } from '@/lib/seo';
 
 const COURSE_MODES: CourseMode[] = ['regular', 'online', 'distance'];
 
@@ -20,13 +21,24 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { mode } = await params;
   if (!isCourseMode(mode)) {
-    return { title: 'Courses | EduNex' };
+    return buildPageMetadata({
+      title: 'Courses',
+      description: 'Explore Regular, Online, and Distance programmes guided by EduNex.',
+      path: '/courses',
+      noIndex: true,
+    });
   }
   const info = courseContent[mode];
-  return {
-    title: `${info.headline} | EduNex`,
+  return buildPageMetadata({
+    title: info.headline,
     description: info.pageDescription,
-  };
+    path: `/courses/${mode}`,
+    keywords: [
+      `${info.label} courses`,
+      `${info.label} degree admission Bihar`,
+      `${info.label} BCA BBA B.Tech MBA MCA`,
+    ],
+  });
 }
 
 export default async function CourseModePage({
@@ -42,9 +54,14 @@ export default async function CourseModePage({
 
   const activeInfo = courseContent[mode];
   const displayCourses = activeInfo.courses.filter((course) => course.name !== 'And More');
+  const courseListJsonLd = buildCourseListJsonLd(mode);
 
   return (
     <div className="policy-shell">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseListJsonLd) }}
+      />
       <SiteHeader currentPath={`/courses/${mode}`} />
 
       <section className="policy-hero">

@@ -1,5 +1,4 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   Database,
@@ -16,6 +15,14 @@ import {
 } from 'lucide-react';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Privacy Policy',
+  description:
+    'Read how EduNex collects, protects, and uses student inquiry and counseling information in Kishanganj, Bihar.',
+  path: '/privacy',
+});
 
 export default function PrivacyPage() {
   return (

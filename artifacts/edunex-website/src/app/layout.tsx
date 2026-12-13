@@ -1,26 +1,65 @@
 import type { Metadata } from 'next';
 import { ClerkProvider } from '@clerk/nextjs';
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_KEYWORDS,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  buildOrganizationJsonLd,
+  getSiteUrl,
+} from '@/lib/seo';
 import '../index.css';
 
 export const metadata: Metadata = {
-  title: 'EduNex | Admission, training and placement in Kishanganj',
-  description:
-    'EduNex supports students in Kishanganj, Bihar with admission guidance, practical training, and placement support.',
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  keywords: DEFAULT_KEYWORDS,
+  authors: [{ name: 'Asim Tabrez' }, { name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: '/',
+  },
+  icons: {
+    icon: '/favicon.svg',
+    apple: '/images/edunex-logo-transparent.png',
+  },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
   openGraph: {
-    title: 'EduNex | Admission, training and placement in Kishanganj',
+    title: DEFAULT_TITLE,
     description:
       'Admission guidance, practical training, and placement support for your next chapter.',
+    url: '/',
+    siteName: SITE_NAME,
+    locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: '/images/edunex-logo-transparent.png',
+        alt: 'EduNex logo',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'EduNex | Admission, training and placement in Kishanganj',
+    title: DEFAULT_TITLE,
     description:
       'Admission guidance, practical training, and placement support for your next chapter.',
+    images: ['/images/edunex-logo-transparent.png'],
   },
 };
 
@@ -59,9 +98,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     children
   );
 
+  const organizationJsonLd = buildOrganizationJsonLd();
+
   return (
     <html lang="en">
-      <body>{content}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        {content}
+      </body>
     </html>
   );
 }
